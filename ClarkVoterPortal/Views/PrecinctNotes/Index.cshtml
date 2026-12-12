@@ -1,0 +1,59 @@
+﻿@model ClarkVoterPortal.Models.PrecinctNote
+
+@{
+    ViewData["Title"] = "Precinct notes";
+    var notes = ViewData["Notes"] as List<ClarkVoterPortal.Models.PrecinctNote> ?? new();
+    var precincts = new[] { "7545", "7552", "7553", "7562" };
+}
+
+<h1>Precinct notes</h1>
+
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<form asp-action="Index" method="post" class="mb-4" style="max-width: 520px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="PrecinctNum" class="form-label">Precinct</label>
+        <select asp-for="PrecinctNum" class="form-select">
+            <option value="">Choose...</option>
+            @foreach (var p in precincts)
+            {
+                <option value="@p">@p</option>
+            }
+        </select>
+        <span asp-validation-for="PrecinctNum" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Note" class="form-label">Note</label>
+        <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save note</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Precinct</th><th>Note</th><th>By</th><th>When</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var n in notes)
+        {
+            <tr>
+                <td>@n.PrecinctNum</td>
+                <td>@n.Note</td>
+                <td>@n.CreatedBy</td>
+                <td>@n.CreatedAt</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
