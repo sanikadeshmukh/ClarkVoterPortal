@@ -1,0 +1,60 @@
+﻿@model List<ClarkVoterPortal.Models.TurnoutRowViewModel>
+
+@{
+    ViewData["Title"] = "Turnout";
+}
+
+<h1>Turnout by election</h1>
+<p>Boulder City voters who voted in each election, and how they voted.</p>
+<a class="btn btn-outline-primary mb-3" asp-action="TurnoutCsv">Download CSV</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Election</th>
+            <th>Year</th>
+            <th>Type</th>
+            <th class="text-end">Voted</th>
+            <th class="text-end">Mail</th>
+            <th class="text-end">Early</th>
+            <th class="text-end">In person</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.ElectionCode</td>
+                <td>@r.Year</td>
+                <td>@r.ElectionType</td>
+                <td class="text-end">@r.Voted.ToString("N0")</td>
+                <td class="text-end">@r.Mail.ToString("N0")</td>
+                <td class="text-end">@r.Early.ToString("N0")</td>
+                <td class="text-end">@r.InPerson.ToString("N0")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<h2 class="mt-4">Turnout chart</h2>
+<canvas id="turnoutChart" height="110"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+        const rows = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.OrderBy(r => r.Year).Select(r => new { r.ElectionCode, r.Mail, r.Early, r.InPerson })));
+
+        new Chart(document.getElementById('turnoutChart'), {
+            type: 'bar',
+            data: {
+                labels: rows.map(r => r.ElectionCode),
+                datasets: [
+                    { label: 'Mail', data: rows.map(r => r.Mail) },
+                    { label: 'Early', data: rows.map(r => r.Early) },
+                    { label: 'In person', data: rows.map(r => r.InPerson) }
+                ]
+            },
+            options: { scales: { x: { stacked: true }, y: { stacked: true } } }
+        });
+    </script>
+}

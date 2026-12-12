@@ -1,0 +1,34 @@
+﻿@model List<ClarkVoterPortal.Models.Voters.ImportLog>
+
+@{
+    ViewData["Title"] = "Import log";
+}
+
+<h1>Import log</h1>
+<p>History of voter file loads (Admin only).</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>File</th>
+            <th>Loaded at</th>
+            <th class="text-end">Rows loaded</th>
+            <th class="text-end">Rows rejected</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.ImportId</td>
+                <td>@l.FileName</td>
+                <td>@l.LoadedAt</td>
+                <td class="text-end">@l.RowsLoaded</td>
+                <td class="text-end">@l.RowsRejected</td>
+                <td>@l.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>

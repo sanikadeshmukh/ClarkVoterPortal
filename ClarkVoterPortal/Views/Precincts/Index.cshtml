@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ClarkVoterPortal.Models.PrecinctSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Precincts";
+}
+
+<h1>Precincts</h1>
+<p>Boulder City precincts with voter counts.</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Precinct</th>
+            <th>Assembly</th>
+            <th>Senate</th>
+            <th class="text-end">Total voters</th>
+            <th class="text-end">Active voters</th>
+            <th class="text-end">% active</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.PrecinctNum</td>
+                <td>@p.Assembly</td>
+                <td>@p.Senate</td>
+                <td class="text-end">@p.TotalVoters.ToString("N0")</td>
+                <td class="text-end">@p.ActiveVoters.ToString("N0")</td>
+                <td class="text-end">
+                    @(p.TotalVoters == 0 ? "0%" : (100.0 * p.ActiveVoters / p.TotalVoters).ToString("F1") + "%")
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td colspan="3">Total</td>
+            <td class="text-end">@Model.Sum(p => p.TotalVoters).ToString("N0")</td>
+            <td class="text-end">@Model.Sum(p => p.ActiveVoters).ToString("N0")</td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
