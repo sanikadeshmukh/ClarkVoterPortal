@@ -6,7 +6,10 @@
 
 <h1>Import log</h1>
 <p>History of voter file loads (Admin only).</p>
-
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
 <table class="table table-striped">
     <thead>
         <tr>

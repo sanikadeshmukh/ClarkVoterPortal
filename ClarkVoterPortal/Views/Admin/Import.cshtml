@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Import voter file";
+}
+
+<h1>Import voter file</h1>
+<p>Upload the county voter file (.txt or .csv). It replaces the current voter data through <code>usp_LoadVoters</code>, inside one transaction.</p>
+
+<form asp-action="Import" method="post" enctype="multipart/form-data" style="max-width: 520px;">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <input type="file" name="file" accept=".txt,.csv" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload and load</button>
+</form>
