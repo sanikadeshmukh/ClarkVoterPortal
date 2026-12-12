@@ -1,0 +1,40 @@
+﻿@using ClarkVoterPortal.Models
+@using ClarkVoterPortal.Services
+@using Microsoft.AspNetCore.Components.Web
+@inject IReportService Reports
+
+<div class="card p-3" style="max-width: 480px;">
+    <label class="form-label fw-bold">Choose an election</label>
+    <select class="form-select mb-3" @bind="selectedCode">
+        <option value="">Select...</option>
+        @foreach (var r in rows)
+        {
+            <option value="@r.ElectionCode">@r.ElectionCode (@r.Year @r.ElectionType)</option>
+        }
+    </select>
+
+    @if (Selected is not null)
+    {
+        <table class="table table-sm mb-0">
+            <tr><td>Voted</td><td class="text-end">@Selected.Voted.ToString("N0")</td></tr>
+            <tr><td>Mail</td><td class="text-end">@Selected.Mail.ToString("N0") (@Share(Selected.Mail))</td></tr>
+            <tr><td>Early</td><td class="text-end">@Selected.Early.ToString("N0") (@Share(Selected.Early))</td></tr>
+            <tr><td>In person</td><td class="text-end">@Selected.InPerson.ToString("N0") (@Share(Selected.InPerson))</td></tr>
+        </table>
+    }
+</div>
+
+@code {
+    private List<TurnoutRowViewModel> rows = new();
+    private string selectedCode = "";
+
+    private TurnoutRowViewModel? Selected => rows.FirstOrDefault(r => r.ElectionCode == selectedCode);
+
+    protected override async Task OnInitializedAsync()
+    {
+        rows = await Reports.GetTurnoutAsync();
+    }
+
+    private string Share(int part) =>
+        Selected is null || Selected.Voted == 0 ? "0%" : (100.0 * part / Selected.Voted).ToString("F1") + "%";
+}

@@ -1,0 +1,23 @@
+﻿@model List<(string Check, int Count)>
+
+@{
+    ViewData["Title"] = "Data quality";
+}
+
+<h1>Data quality</h1>
+<p>Automatic checks on the loaded voter data (Admin only).</p>
+
+<table class="table table-striped w-auto">
+    <thead>
+        <tr><th>Check</th><th class="text-end">Records</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Check</td>
+                <td class="text-end">@c.Count.ToString("N0")</td>
+            </tr>
+        }
+    </tbody>
+</table>

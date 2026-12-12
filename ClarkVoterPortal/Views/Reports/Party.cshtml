@@ -1,0 +1,61 @@
+﻿@model List<ClarkVoterPortal.Models.PartyRowViewModel>
+
+@{
+    ViewData["Title"] = "Party breakdown";
+    var selected = ViewData["Precinct"] as string;
+    var precincts = new[] { "7545", "7552", "7553", "7562" };
+}
+
+<h1>Party breakdown</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="precinct" class="form-select">
+            <option value="">All precincts</option>
+            @foreach (var p in precincts)
+            {
+                <option value="@p" selected="@(p == selected)">@p</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </div>
+</form>
+
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>Party</th><th class="text-end">Voters</th><th class="text-end">%</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>@r.Party</td>
+                        <td class="text-end">@r.Voters.ToString("N0")</td>
+                        <td class="text-end">@r.Percent.ToString("F1")%</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <canvas id="partyChart"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+        const rows = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(r => new { r.Party, r.Voters })));
+        new Chart(document.getElementById('partyChart'), {
+            type: 'doughnut',
+            data: {
+                labels: rows.map(r => r.Party),
+                datasets: [{ data: rows.map(r => r.Voters) }]
+            }
+        });
+    </script>
+}

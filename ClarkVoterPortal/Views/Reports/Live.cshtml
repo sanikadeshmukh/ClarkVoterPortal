@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Live turnout";
+}
+
+<h1>Live turnout (Blazor)</h1>
+<p>Pick an election. The numbers update without reloading the page.</p>
+
+<component type="typeof(ClarkVoterPortal.Components.TurnoutPicker)" render-mode="ServerPrerendered" />
+
+@section Scripts {
+    <script src="~/_framework/blazor.server.js"></script>
+}

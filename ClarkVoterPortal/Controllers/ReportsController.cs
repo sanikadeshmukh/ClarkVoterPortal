@@ -39,4 +39,14 @@ public class ReportsController : Controller
         var bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
         return File(bytes, "text/csv", "turnout.csv");
     }
+    public async Task<IActionResult> Party(string? precinct)
+    {
+        ViewData["Precinct"] = precinct;
+        var rows = await _reports.GetPartyBreakdownAsync(precinct);
+        return View(rows);
+    }
+    public IActionResult Live()
+    {
+        return View();
+    }
 }

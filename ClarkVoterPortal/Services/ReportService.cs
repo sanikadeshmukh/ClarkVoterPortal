@@ -7,6 +7,7 @@ namespace ClarkVoterPortal.Services;
 public interface IReportService
 {
     Task<List<TurnoutRowViewModel>> GetTurnoutAsync();
+    Task<List<PartyRowViewModel>> GetPartyBreakdownAsync(string? precinct);
 }
 
 public class ReportService : IReportService
@@ -46,5 +47,23 @@ public class ReportService : IReportService
         }
 
         return rows.OrderByDescending(r => r.Year).ThenBy(r => r.ElectionCode).ToList();
+    }
+    public async Task<List<PartyRowViewModel>> GetPartyBreakdownAsync(string? precinct)
+    {
+        var query = _db.Voters.AsQueryable();
+        if (!string.IsNullOrEmpty(precinct))
+            query = query.Where(v => v.PrecinctNum == precinct);
+
+        var rows = await query
+            .GroupBy(v => v.Party ?? "Unknown")
+            .Select(g => new PartyRowViewModel { Party = g.Key, Voters = g.Count() })
+            .OrderByDescending(r => r.Voters)
+            .ToListAsync();
+
+        var total = rows.Sum(r => r.Voters);
+        foreach (var r in rows)
+            r.Percent = total == 0 ? 0 : 100.0 * r.Voters / total;
+
+        return rows;
     }
 }
