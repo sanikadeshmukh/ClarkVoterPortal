@@ -1,0 +1,82 @@
+﻿@model ClarkVoterPortal.Models.VoterListViewModel
+
+@{
+    ViewData["Title"] = "Voters";
+}
+
+<h1>Voters</h1>
+<p>Non-confidential voters only. No names, addresses or registration numbers are shown.</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="precinct" class="form-select">
+            <option value="">All precincts</option>
+            @foreach (var p in Model.Precincts)
+            {
+                <option value="@p" selected="@(p == Model.Precinct)">@p</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="party" class="form-select">
+            <option value="">All parties</option>
+            @foreach (var p in Model.Parties)
+            {
+                <option value="@p" selected="@(p == Model.Party)">@p</option>
+            }
+        </select>
+    </div>
+    <input type="hidden" name="sort" value="@Model.Sort" />
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<p>@Model.TotalCount.ToString("N0") voters found</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Precinct</th>
+            <th>Party</th>
+            <th>Status</th>
+            <th>
+                <a asp-action="Index" asp-route-precinct="@Model.Precinct" asp-route-party="@Model.Party"
+                   asp-route-sort="@(Model.Sort == "birth_asc" ? "birth_desc" : "birth_asc")">Birth year ↕</a>
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-precinct="@Model.Precinct" asp-route-party="@Model.Party"
+                   asp-route-sort="@(Model.Sort == "regdate_desc" ? "regdate_asc" : "regdate_desc")">Registered ↕</a>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model.Rows)
+        {
+            <tr>
+                <td>@v.PrecinctNum</td>
+                <td>@v.Party</td>
+                <td>@v.Status</td>
+                <td>@v.BirthYear</td>
+                <td>@v.RegistrationDate</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-precinct="@Model.Precinct" asp-route-party="@Model.Party"
+               asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page - 1)">Previous</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Page @Model.Page of @Model.TotalPages</span>
+        </li>
+        <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-precinct="@Model.Precinct" asp-route-party="@Model.Party"
+               asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page + 1)">Next</a>
+        </li>
+    </ul>
+</nav>
