@@ -49,6 +49,7 @@ A 2.5-minute screen recording of the app, signed in first as an **Admin** and th
 The navigation bar only shows the pages your role can use, and the controllers enforce the same rules with `[Authorize(Roles = "...")]`.
 
 ---
+https://github.com/user-attachments/assets/17b23a7e-5a3c-4522-b82b-e341639c7d76
 
 ### 1. Home (0:00)
 The landing page after sign-in. The top bar shows who is signed in (for example `admin@test.local`) and the pages that role can open.
@@ -95,9 +96,6 @@ The landing page after sign-in. The top bar shows who is signed in (for example 
 
 ### 10. Import voter file (Admin, 1:44)
 **What it shows:** an upload form for the county voter file (.txt or .csv).
-
-https://github.com/user-attachments/assets/17b23a7e-5a3c-4522-b82b-e341639c7d76
-
 
 **How to use it:** click **Choose File**, pick the file, click **Upload and load**. You land on the Import log with "Import finished" and the new row at the top.
 **How it works:**
